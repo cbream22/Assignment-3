@@ -1,0 +1,10 @@
+Design Memo — Stack vs Queue
+
+A stack is the right choice for the undo/redo feature because it enforces Last-In-First-Out (LIFO) ordering: the most recent user action is the one that should be undone first. When performing an action, we push it onto the undo stack; when the user undoes, we pop the most recent action off the undo stack and push it to the redo stack. If the user performs a new action after an undo, the redo history must be cleared to preserve a correct linear history of changes, which is implemented here by replacing the redo stack with a new instance.
+
+A queue suits the help desk because it enforces First-In-First-Out (FIFO) ordering: customers are helped in the order they arrived. Enqueueing adds to the rear, dequeuing removes from the front, and peeking reveals who is next without modifying the queue. This mirrors real-world service lines and supports fairness for customers.
+
+Differences from Python lists:
+- Semantics: Python lists are general-purpose dynamic arrays that support random access, whereas these custom Stack and Queue classes expose only the operations relevant to their abstract data type (push/pop, enqueue/dequeue, peek), which reduces accidental misuse.
+- Performance: With linked-node implementations, push/pop for the stack and enqueue/dequeue for the queue are O(1) without costly element shifting. Using Python lists for queue.dequeue(0) would be O(n) because it shifts elements.
+- Clarity & encapsulation: The classes hide internal pointers and present an API clearly matching the domain logic (undo/redo and ticketing), making the code easier to reason about and maintain.

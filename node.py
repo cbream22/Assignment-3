@@ -1,8 +1,8 @@
 # Implement your Node class here
 class Node:
-    def __init__(self, value):
-        self.value = value
+    def __init__(self, data):
+        self.value = data
         self.next = None
 
     def __repr__(self):
-        return f"Node({self.value!r})"
+        return f"Node({self.data!r})"
